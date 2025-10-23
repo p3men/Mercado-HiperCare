@@ -1,0 +1,198 @@
+/* ======= ESTILO GERAL ======= */
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: #fffaf5;
+    color: #333;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    margin-top: 0;
+  }
+
+  h2 {
+    color: #f97316;
+    border-left: 6px solid #f97316;
+    padding-left: 8px;
+  }
+
+  /* ======= CABEÇALHO ======= */
+  header, h1 {
+    background: linear-gradient(90deg, #f97316, #ea580c);
+    color: #fff;
+    padding: 14px;
+    text-align: center;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.5em;
+  }
+
+  h1 img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 3px;
+  }
+
+  /* ======= NAVEGAÇÃO ======= */
+  nav {
+    text-align: center;
+    margin: 15px 0 20px;
+  }
+
+  nav button {
+    background: #f59e0b;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0 6px;
+    font-weight: 500;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    transition: 0.2s ease-in-out;
+  }
+
+  nav button:hover {
+    background: #ea580c;
+    transform: translateY(-2px);
+  }
+
+  /* ======= CONTAINER ======= */
+  .container {
+    padding: 25px;
+    max-width: 950px;
+    margin: auto;
+  }
+
+  /* ======= CARDS ======= */
+  .card {
+    border: none;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: 0.25s;
+  }
+
+  .card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  }
+
+  /* ======= BOTÕES ======= */
+  .btn {
+    background: #f97316;
+    color: #fff;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+    font-weight: 500;
+    transition: 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .btn:hover {
+    background: #ea580c;
+    transform: translateY(-1px);
+  }
+
+  /* ======= INPUTS ======= */
+  input, select {
+    padding: 10px;
+    margin: 8px 0;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    transition: 0.2s;
+  }
+
+  input:focus {
+    border-color: #f97316;
+    outline: none;
+    box-shadow: 0 0 4px #f9731640;
+  }
+
+  label {
+    font-weight: 500;
+    color: #555;
+  }
+
+  /* ======= SEÇÕES ======= */
+  section {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  /* ======= HERO ======= */
+  .hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #fff5ec, #ffe7d3);
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+  }
+
+  .hero h1 {
+    color: #f97316;
+    margin-bottom: 10px;
+  }
+
+  .hero p {
+    font-size: 1.1em;
+    color: #555;
+  }
+
+  /* ======= PRODUTOS ======= */
+  .produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 15px;
+  }
+
+  .produtos .card h3 {
+    color: #f97316;
+  }
+
+  /* ======= MENSAGENS ======= */
+  #voucherMsg, #loginMsg, #regMsg {
+    font-weight: 500;
+  }
+
+  #voucherMsg { color: #15803d; }
+  #loginMsg { color: #dc2626; }
+  #regMsg { color: #16a34a; }
+
+  /* ======= ANIMAÇÃO ======= */
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(5px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* ======= RODAPÉ (opcional) ======= */
+  footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background: #f97316;
+    color: white;
+    border-radius: 12px 12px 0 0;
+  }
