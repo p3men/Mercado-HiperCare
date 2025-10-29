@@ -5,56 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mercado HiperCare</title>
 <style>
-  /* Reset/base */
   * { box-sizing: border-box; }
   body {font-family: Arial, sans-serif; margin:0; background:#fff; color:#333;}
 
-  /* Cabeçalho */
   header {
     background: linear-gradient(90deg, #ff8120,#ff8120);
     color:#fff;
     padding:10px 0;
   }
 
-  /* Brand - centra absolutamente o conteúdo do cabeçalho */
   .header-inner {
-    max-width: 980px;       /* largura do conteúdo centralizado */
-    margin: 0 auto;         /* centraliza horizontalmente o bloco */
+    max-width: 980px;
+    margin: 0 auto;
     display:flex;
     align-items:center;
-    justify-content:center; /* centraliza logo + título dentro do bloco */
+    justify-content:center;
     gap:12px;
     padding: 0 16px;
   }
 
-  .brand {
-    display:flex;
-    align-items:center;
-    gap:12px;
-  }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand img { width:100px; height:100px; object-fit:contain; display:block; }
+  .brand h1 { margin: -20px 0 0 0; font-size:2.4rem; line-height:1; font-weight:700; letter-spacing:0.2px; }
 
-  .brand img {
-    width:100px;
-    height:100px;
-    object-fit:contain;
-    display:block;
-  }
-
-  .brand h1 {
-    margin: -20px 0 0 0 ;;
-    font-size:1.9rem;
-    line-height:1;
-    font-weight:700;
-    letter-spacing:0.2px;
-  }
-
-  /* Navegação */
   nav {text-align:center; margin:12px 0;}
   nav .nav-inner { max-width:980px; margin:0 auto; padding:0 16px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
   nav button {margin:0 5px; padding:8px 12px; border:none; border-radius:6px; cursor:pointer; background:#f59e0b; color:#fff;}
   nav button:hover {background:#ea580c;}
 
-  /* Conteúdo */
   .container {padding:20px; max-width:900px; margin:auto;}
   .card {border:1px solid #ddd; border-radius:12px; padding:16px; margin-bottom:10px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.08);}
   .btn {background:#f97316; color:#fff; padding:10px 16px; border:none; border-radius:8px; cursor:pointer; margin-top:5px;}
@@ -65,7 +43,6 @@
   .hero {text-align:center; padding:50px 20px; background:#fef3e0; border-radius:12px; margin-bottom:20px;}
   .produtos {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px;}
 
-  /* Responsividade — garante que fique central mesmo em telas pequenas */
   @media (max-width:420px){
     .brand img { width:54px; height:54px; }
     .brand h1 { font-size:1.2rem; }
@@ -100,36 +77,53 @@
   <section id="inicio">
     <div class="hero">
       <h1>Solidariedade que alimenta</h1>
-      <p>Compre ou monte cestas básicas e ajude famílias a terem refeições dignas.</p>
+      <p>Cada Produto doado é um gesto de esperança, juntos, transformamos necessidades em dignidade.</p>
       <button class="btn" onclick="show('loja')">🛒 Ir para a Loja</button>
     </div>
   </section>
 
   <!-- Loja -->
   <section id="loja" class="hidden">
-    <h2>Escolha seus produtos</h2>
-    <div id="produtosLoja" class="produtos"></div>
-
-    <h2>Monte sua Cesta Básica</h2>
+    <h2>Produtos</h2>
     <form id="cestaForm">
       <div class="card">
         <h3>Grãos</h3>
-        <label><input type="checkbox" value="Arroz"> Arroz</label><br>
-        <label><input type="checkbox" value="Feijão"> Feijão</label><br>
-        <label><input type="checkbox" value="Macarrão"> Macarrão</label>
+        <label><input type="checkbox" value="Arroz|19"> Arroz</label><br>
+        <label><input type="checkbox" value="Feijão|19"> Feijão</label><br>
+        <label><input type="checkbox" value="Macarrão|19"> Macarrão</label><br>
+        <label><input type="checkbox" value="Farinha de Trigo|19"> Farinha de Trigo</label><br>
+        <label><input type="checkbox" value="Café|19"> Café</label><br>
+        <label><input type="checkbox" value="Açúcar|19"> Açúcar</label><br>
+        <label><input type="checkbox" value="Óleo de Soja|19"> Óleo de Soja</label>
       </div>
+
       <div class="card">
         <h3>Proteínas</h3>
-        <label><input type="checkbox" value="Carne"> Carne</label><br>
-        <label><input type="checkbox" value="Frango"> Frango</label><br>
-        <label><input type="checkbox" value="Ovos"> Ovos</label>
+        <label><input type="checkbox" value="Carne|20"> Carne</label><br>
+        <label><input type="checkbox" value="Frango|20"> Frango</label><br>
+        <label><input type="checkbox" value="Ovos|20"> Ovos</label><br>
+        <label><input type="checkbox" value="Sardinha|20"> Sardinha</label><br>
+        <label><input type="checkbox" value="Atum|20"> Atum</label>
       </div>
+
       <div class="card">
         <h3>Higiene</h3>
-        <label><input type="checkbox" value="Sabonete"> Sabonete</label><br>
-        <label><input type="checkbox" value="Detergente"> Detergente</label><br>
-        <label><input type="checkbox" value="Papel Higiênico"> Papel Higiênico</label>
+        <label><input type="checkbox" value="Sabonete|20"> Sabonete</label><br>
+        <label><input type="checkbox" value="Detergente|20"> Detergente</label><br>
+        <label><input type="checkbox" value="Papel Higiênico|20"> Papel Higiênico</label><br>
+        <label><input type="checkbox" value="Creme Dental|20"> Creme Dental</label><br>
+        <label><input type="checkbox" value="Shampoo|20"> Shampoo</label>
       </div>
+
+      <div class="card">
+        <h3>Hortifrúti</h3>
+        <label><input type="checkbox" value="Batata|7"> Batata</label><br>
+        <label><input type="checkbox" value="Tomate|7"> Tomate</label><br>
+        <label><input type="checkbox" value="Cenoura|7"> Cenoura</label><br>
+        <label><input type="checkbox" value="Maçã|7"> Maçã</label><br>
+        <label><input type="checkbox" value="Banana|7"> Banana</label>
+      </div>
+
       <button type="submit" class="btn">Adicionar Cesta Personalizada</button>
     </form>
   </section>
@@ -138,14 +132,6 @@
   <section id="carrinho" class="hidden">
     <h2>Seu Carrinho</h2>
     <div id="cartItems"></div>
-    <p><strong>Subtotal:</strong> R$ <span id="cartTotal">0.00</span></p>
-    <div class="card">
-      <label>Voucher:</label>
-      <input type="text" id="voucherInput" placeholder="Digite seu código">
-      <button class="btn" onclick="aplicarVoucher()">Aplicar</button>
-      <p id="voucherMsg"></p>
-    </div>
-    <p><strong>Desconto:</strong> R$ <span id="cartDiscount">0.00</span></p>
     <p><strong>Total:</strong> R$ <span id="cartFinal">0.00</span></p>
     <button class="btn" onclick="show('pagamento')">Finalizar Compra</button>
     <button class="btn" onclick="limparCarrinho()">Esvaziar Carrinho</button>
@@ -157,23 +143,11 @@
     <p><strong>Total a pagar:</strong> R$ <span id="valorFinal">0.00</span></p>
     <div class="card">
       <h3>Forma de pagamento:</h3>
-      <label><input type="radio" name="pagamento" value="pix"> PIX</label><br>
-      <label><input type="radio" name="pagamento" value="cartao"> Cartão</label>
-    </div>
-    <div id="pixForm" class="card hidden">
-      <h3>PIX</h3>
-      <input type="text" readonly value="pix@superdoa.com.br">
-      <p>Após o pagamento, seu pedido será confirmado.</p>
-    </div>
-    <div id="cartaoForm" class="card hidden">
-      <h3>Cartão de Crédito</h3>
-      <input type="text" placeholder="Nome no cartão">
-      <input type="text" placeholder="Número do cartão">
-      <input type="text" placeholder="Validade (MM/AA)">
-      <input type="text" placeholder="CVV">
+      <label><input type="radio" name="pagamento" value="NU"> Vale Alimentação Nubank (NU)</label>
     </div>
     <button class="btn" onclick="finalizarPagamento()">✅ Finalizar Pagamento</button>
   </section>
+  
 
   <!-- Login e Cadastro -->
   <section id="login" class="hidden">
@@ -209,69 +183,38 @@
 </div>
 
 <script>
-// Produtos
-const PRODUTOS = [
-  {id:"c1", nome:"Cesta Essencial", preco:69.90},
-  {id:"c2", nome:"Cesta Família", preco:119.90},
-  {id:"c3", nome:"Cesta Completa", preco:169.90},
-];
-
-// Local Storage
 const store = {
   getCart:()=>JSON.parse(localStorage.getItem('cart')||'[]'),
   setCart:(c)=>localStorage.setItem('cart',JSON.stringify(c)),
-  getVoucher:()=>JSON.parse(localStorage.getItem('voucher')||'null'),
-  setVoucher:(v)=>localStorage.setItem('voucher',JSON.stringify(v)),
   getUsers:()=>JSON.parse(localStorage.getItem('users')||'[]'),
   setUsers:(u)=>localStorage.setItem('users',JSON.stringify(u)),
   getSession:()=>JSON.parse(localStorage.getItem('session')||'null'),
   setSession:(s)=>localStorage.setItem('session',JSON.stringify(s))
 };
 
-// Mostrar seção
 function show(sec){
   ['inicio','loja','carrinho','pagamento','login'].forEach(s=>document.getElementById(s).classList.add('hidden'));
   document.getElementById(sec).classList.remove('hidden');
-  if(sec==='loja') renderProdutos();
   if(sec==='carrinho') renderCart();
   if(sec==='pagamento') atualizarResumo();
-}
-
-// Render produtos
-function renderProdutos(){
-  const box=document.getElementById('produtosLoja'); box.innerHTML='';
-  PRODUTOS.forEach(p=>{
-    const div=document.createElement('div'); div.className='card';
-    div.innerHTML=`<h3>${p.nome}</h3><p>R$ ${p.preco.toFixed(2)}</p>
-      <button class="btn" onclick="addToCart('${p.id}')">Adicionar</button>`;
-    box.appendChild(div);
-  });
-}
-
-// Adicionar ao carrinho
-function addToCart(id){
-  const cart = store.getCart();
-  const prod = PRODUTOS.find(p=>p.id===id);
-  const found = cart.find(i=>i.id===id);
-  if(found){ found.qtd +=1; } else { cart.push({...prod,qtd:1}); }
-  store.setCart(cart);
-  atualizarCartCount();
-  alert(prod.nome+" adicionado ao carrinho!");
 }
 
 // Cesta personalizada
 document.getElementById('cestaForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const items = [...document.querySelectorAll('#cestaForm input:checked')].map(i=>i.value);
+  const items = [...document.querySelectorAll('#cestaForm input:checked')].map(i=>{
+    const [nome, preco] = i.value.split('|');
+    return {nome, preco:parseFloat(preco)};
+  });
   if(items.length===0) return alert('Selecione ao menos um item!');
   const cart=store.getCart();
-  cart.push({id:'custom'+Date.now(), nome:'Cesta Personalizada: '+items.join(', '), preco:99.90, qtd:1});
+  const total = items.reduce((sum,i)=>sum+i.preco,0);
+  cart.push({id:'custom'+Date.now(), nome:'Cesta Personalizada: '+items.map(i=>i.nome).join(', '), preco:total, qtd:1});
   store.setCart(cart);
   atualizarCartCount();
   alert('Cesta personalizada adicionada!');
 });
 
-// Carrinho
 function renderCart(){
   const cart = store.getCart();
   const box = document.getElementById('cartItems'); box.innerHTML='';
@@ -286,17 +229,9 @@ function renderCart(){
     box.appendChild(div);
   });
 
-  // Voucher
-  let desconto=0;
-  const voucher = store.getVoucher();
-  if(voucher && voucher.code==='DESCONTO10') desconto = total*0.20;
-
-  document.getElementById('cartTotal').innerText = total.toFixed(2);
-  document.getElementById('cartDiscount').innerText = desconto.toFixed(2);
-  document.getElementById('cartFinal').innerText = (total-desconto).toFixed(2);
+  document.getElementById('cartFinal').innerText = total.toFixed(2);
 }
 
-// Remover item
 function removerItem(id){
   let cart = store.getCart().filter(i=>i.id!==id);
   store.setCart(cart);
@@ -304,55 +239,28 @@ function removerItem(id){
   atualizarCartCount();
 }
 
-// Limpar carrinho
 function limparCarrinho(){ 
   store.setCart([]); 
   renderCart(); 
   atualizarCartCount(); 
-  store.setVoucher(null); 
-  document.getElementById('voucherMsg').innerText='';
 }
 
-// Contador
 function atualizarCartCount(){
   const count = store.getCart().reduce((a,b)=>a+b.qtd,0);
   document.getElementById('cartCount').innerText=count;
 }
-
-// Voucher
-function aplicarVoucher(){
-  const code=document.getElementById('voucherInput').value.trim().toUpperCase();
-  if(code==='DESCONTO10'){
-    store.setVoucher({code});
-    document.getElementById('voucherMsg').innerText='Voucher aplicado com sucesso!';
-  }else{
-    store.setVoucher(null);
-    document.getElementById('voucherMsg').innerText='Voucher inválido';
-  }
-  renderCart();
-}
-
-// Pagamento
-document.querySelectorAll('input[name="pagamento"]').forEach(r=>{
-  r.addEventListener('change', ()=>{
-    document.getElementById('pixForm').classList.toggle('hidden', r.value!=='pix');
-    document.getElementById('cartaoForm').classList.toggle('hidden', r.value!=='cartao');
-  });
-});
 
 function atualizarResumo(){ renderCart(); }
 
 function finalizarPagamento(){
   const forma=document.querySelector('input[name="pagamento"]:checked');
   if(!forma){ alert("Selecione a forma de pagamento!"); return; }
-  alert("Pagamento realizado via "+forma.value.toUpperCase()+"!");
+  alert("Pagamento realizado via Vale Alimentação Nubank (NU)!");
   store.setCart([]);
-  store.setVoucher(null);
   atualizarCartCount();
   show('inicio');
 }
 
-// Login e Cadastro
 document.getElementById('loginForm').addEventListener('submit',e=>{
   e.preventDefault();
   const email=lg_email.value.trim().toLowerCase();
